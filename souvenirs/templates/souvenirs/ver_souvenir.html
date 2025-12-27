@@ -1,0 +1,50 @@
+{% extends "souvenirs/index.html" %}
+
+{% block title %}Detalle de los souvenirs{% endblock %}
+
+{% block contenido %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-3 text-center">
+                        Detalle del Souvenir
+                    </h3>
+
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-semibold">Nombre</span>
+                            <span>{{ souvenir.nombre }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-semibold">Nro. Identificación</span>
+                            <span>{{ souvenir.nro_id }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-semibold">Email</span>
+                            <span>{{ souvenir.email }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="fw-semibold">Stock</span>
+                            <span>{{ souvenir.nro_stock }}</span>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'souvenirs_list' %}" class="btn btn-outline-secondary">
+                            Volver
+                        </a>
+
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

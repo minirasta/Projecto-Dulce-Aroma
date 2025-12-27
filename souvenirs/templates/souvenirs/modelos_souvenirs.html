@@ -1,83 +1,63 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Venta de Souvenirs</title>
+{% extends "souvenirs/index.html" %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 0;
-        }
+{% block titulo %}
+<title>Souvenirs - Modelos</title>
+{% endblock %}
 
-        .container {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+{% block bienvenida %}{% endblock %}
 
-        .card {
-            background: #ffffff;
-            padding: 30px 40px;
-            border-radius: 10px;
-            width: 400px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
+{% block contenido %}
+<div class="container my-5">
 
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Listado de Souvenirs</h2>
+            <div class="d-flex gap-2">
+                <form method="GET" class="d-flex=" role="search">
+                    <input type="text" name="nombre" class="form-control" placeholder="buscar por nombre..." value="{{ request.GET.nombre}}">
+                </form>
+            </div>
+            <p class="text-muted mb-0">Productos disponibles</p>
+         </div>
 
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+        <a href="{% url 'crear_souvenir' %}" class="btn btn-primary">
+            + Nuevo souvenir
+        </a>
 
-        li {
-            padding: 12px 10px;
-            border-bottom: 1px solid #e0e0e0;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        li:last-child {
-            border-bottom: none;
-        }
-
-        .nombre {
-            font-weight: bold;
-        }
-
-        .id {
-            color: #555;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <div class="card">
-        <h1>Souvenirs</h1>
-
-        {% if souvenirs %}
-            <ul>
-                {% for souvenir in souvenirs %}
-                    <li>
-                        <span class="nombre">{{ souvenir.nombre }}</span>
-                        <span class="id">ID: {{ souvenir.nro_id }}</span>
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p style="text-align: center;">No hay souvenirs disponibles.</p>
-        {% endif %}
     </div>
-</div>
 
-</body>
-</html>
+    {% if souvenirs %}
+        <div class="table-responsive">
+            <table class="table table-light table-hover align-middle shadow-sm">
+                <thead class="table-secondary text-center">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Nro. Identificación</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    {% for souvenir in souvenirs %}
+                        <tr>
+                            <td>{{ souvenir.nombre }}</td>
+                            <td>{{ souvenir.nro_id }}</td>
+                            <td>{{ souvenir.email }}</td>
+                            <td>
+                                <div class="btn group"> 
+                                    <a href="{% url "ver_souvenir" souvenir.pk %}" class="btn btn-sm btn-info text-white"> Ver</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-muted">
+            No hay souvenirs cargados.
+        </p>
+    {% endif %}
+
+</div>
+{% endblock %}

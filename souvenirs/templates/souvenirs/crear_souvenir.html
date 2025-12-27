@@ -1,0 +1,68 @@
+{% extends "souvenirs/index.html" %}
+
+{% block titulo %} <title>Souvenirs - Crear souvenir</title> {% endblock %}
+
+{% block bienvenida %} {% endblock %}
+
+{% block contenido %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center fw-bold mb-4">
+                        Crear nuevo souvenir
+                    </h3>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.nombre.id_for_label }}">
+                                Nombre
+                            </label>
+                            {{ form.nombre }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.nro_id.id_for_label }}">
+                                Número de identificación
+                            </label>
+                            {{ form.nro_id }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ form.email.id_for_label }}">
+                                Email
+                            </label>
+                            {{ form.email }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" for="{{ form.nro_stock.id_for_label }}">
+                                Stock
+                            </label>
+                            {{ form.nro_stock }}
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'souvenirs_list' %}" class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                Guardar souvenir
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
