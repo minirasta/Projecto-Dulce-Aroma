@@ -1,0 +1,30 @@
+{% extends "souvenirs/index.html" %}
+
+{% block contenido %}
+<div class="container my-5">
+    <h2>Carrito</h2>
+
+    {% if souvenirs %}
+        <ul class="list-group">
+            {% for item in souvenirs %}
+                <li class="list-group-item d-flex justify-content-between">
+                    {{ item.souvenir.nombre }} (x{{ item.cantidad }})
+                    <a href="{% url 'quitar_carrito' item.souvenir.id %}" class="btn btn-sm btn-danger">
+                        Quitar
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>El carrito está vacío.</p>
+    {% endif %}
+
+    {% if souvenirs %}
+        <div class="mt-4 text-end">
+            <a href="{% url 'checkout' %}" class="btn btn-lg btn-primary">
+                Finalizar compra
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
